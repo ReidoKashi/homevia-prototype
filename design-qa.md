@@ -1,43 +1,37 @@
-# HomeVia Design QA
+# HomeVia Social Profile Design QA
 
 ## Evidence
 
-- Source visual truth:
-  - `design-reference-dashboard.png` — 1487 × 1058 px.
-  - `design-reference-timeline.png` — 1487 × 1058 px.
-  - `design-reference-mobile.png` — 853 × 1844 px.
-- Browser-rendered implementation:
-  - `qa-dashboard-desktop.png` — 1425 × 1013 px from a 1440 × 1024 browser viewport.
-  - `qa-timeline-desktop.png` — 1425 × 1013 px from a 1440 × 1024 browser viewport.
-  - `qa-timeline-mobile.png` — 375 × 812 px from a 390 × 844 browser viewport.
-- Combined comparison evidence:
-  - `qa-compare-dashboard.png`
-  - `qa-compare-timeline.png`
-  - `qa-compare-mobile.png`
-- Density normalization: browser captures used device scale factor 1. Desktop pairs were normalized to 720 × 512 panels; the mobile pair was normalized to 390 × 844 panels before comparison.
-- State: deterministic seeded dashboard and Mary Wilson's active episode with one draft visit and upcoming discharge planning.
+- Source visual truth: `design-reference-instagram.png` — 1024 × 1536 px.
+- Browser-rendered implementation: `qa-instagram-desktop.png` — 1024 × 1536 px from a 1024 × 1536 CSS viewport.
+- Responsive browser capture: `qa-instagram-mobile.png` — 390 × 913 px full-page capture from a 390 × 844 CSS viewport.
+- Full-view side-by-side evidence: `qa-compare-instagram.png`.
+- Focused comparisons: `qa-compare-instagram-header.png` and `qa-compare-instagram-grid.png`.
+- Density normalization: source and desktop implementation are equal pixel dimensions at an effective 1:1 CSS-to-pixel comparison. The in-app browser capture shows mild raster interpolation, but source post crops are rendered at their measured source dimensions with no material upscaling.
+- State: initial unfollowed profile, Posts tab selected, all 12 supplied HomeVia posts visible.
 
 ## Required Fidelity Surfaces
 
-- Fonts and typography: DM Sans and Manrope reproduce the reference's friendly geometric hierarchy. Body text remains readable, headings preserve the intended weight contrast, and no visible truncation occurs at desktop or mobile widths.
-- Spacing and layout rhythm: desktop dashboard now uses direction 1's full-height navigation rail, spacious next-action area, and patient queue. The record keeps direction 2's identity header, timeline/rail split, and one-column mobile collapse. Mobile timeline begins at approximately 419 px after the final tightening pass.
-- Colors and visual tokens: brand blue, cyan, sky surfaces, amber draft attention, green completion, white, and cool neutral borders remain consistent with the reference set and maintain accessible contrast.
-- Image quality and asset fidelity: the supplied HomeVia PNG lockups are used directly and remain sharp at their displayed sizes. No logo, illustration, or icon was recreated with custom SVG or CSS art. Phosphor supplies one consistent UI icon family.
-- Copy and content: the dashboard, patient record, fictional-data notice, episode statuses, and next-action language match the selected direction while staying explicit about prototype limitations.
-- Focused-region review: logo crops, patient identity header, primary CTA, timeline markers/statuses, sidebar items, mobile accordions, and bottom navigation were inspected at full capture resolution; no additional crop was required because these regions remained legible in the source/implementation composites.
+- Fonts and typography: Arial/system sans recreates the reference's Instagram-like UI hierarchy, weights, compact statistics, and bio rhythm. Copy wraps on the same lines at the reference viewport. The browser capture's antialiasing is softer than the source screenshot but does not change sizing or hierarchy.
+- Spacing and layout rhythm: the 852 px centered profile canvas, 76 px header, 160 px avatar, statistics alignment, action row, tab band, grid origin, gutters, and measured per-row heights align with the reference. The mobile layout collapses without horizontal overflow and uses conventional square post tiles.
+- Colors and visual tokens: white surface, subtle gray canvas, black text, light controls, HomeVia blue, active-tab rule, and neutral borders match the source's balance and contrast.
+- Image quality and asset fidelity: the supplied screenshot was preserved as the source truth and its 12 post images were extracted into individual PNG assets at their measured bounds. The authoritative HomeVia imagery and logo remain intact; no visible brand asset was recreated with CSS or custom SVG. Phosphor icons provide the interface icon family.
+- Copy and content: handle, statistics, organization name, bio, website, controls, service labels, and all visible campaign copy match the source. The post-detail captions are realistic extensions visible only after interaction and explicitly label the experience as fictional.
 
 ## Browser Verification
 
-- In-app browser console: no warnings or errors on dashboard, desktop timeline, or mobile timeline.
-- Primary interactions tested in the in-app browser: selected the Active filter, opened Mary Wilson from the resulting queue, and verified the timeline route and state.
-- Responsive inspection: desktop width has no horizontal overflow; the mobile page reports equal `scrollWidth` and `clientWidth` and retains the bottom navigation, disclosures, primary action, and timeline.
-- Automated Playwright coverage separately verifies admission validation/resume, visit draft persistence across reload, visit completion, planning/final discharge, timeline updates, print packet content, and mobile overflow.
+- Browser route: `/#/social` in the in-app browser.
+- Desktop viewport: 1024 × 1536; `scrollWidth` equals `clientWidth` and the entire reference composition fits the viewport.
+- Mobile viewport: 390 × 844; `scrollWidth` equals `clientWidth` with a 913 px page height.
+- Primary interactions tested: Follow toggles to Following and increments the follower count; Message opens and closes its local-only composer; a post opens in a detail dialog; Like toggles and increments the count; Reels shows its empty state; Posts restores the grid.
+- Console checked after final desktop render: no warnings or errors.
+- Production validation: typecheck, lint, unit tests, build, and Sites worker tests all pass.
 
 ## Comparison History
 
-1. **P2 — Dashboard navigation diverged from direction 1.** The first implementation reused the timeline top navigation on the dashboard. Fixed by introducing the full-height branded dashboard sidebar, moving the coordinator identity and prototype notice into it, and preserving top navigation only for the patient record.
-2. **P2 — Mobile discharge control displaced the timeline.** The first mobile implementation added a second full-width discharge button above the disclosures. Fixed by moving that action into the Outstanding Next Steps disclosure and tightening the patient header, disclosure rows, and page spacing. Post-fix browser evidence places the timeline materially closer to the source without sacrificing access.
+1. **P2 — Lower grid rows ended 26 px too low.** The first pass gave all grid rows one aspect ratio, while the source uses visibly shorter third- and fourth-row crops. Fixed by applying measured desktop row ratios. Post-fix evidence in `qa-compare-instagram.png` aligns the final row with the 1536 px viewport.
+2. **P2 — Profile details and icons drifted from the source.** The first pass placed the avatar and bio 12 px left of the reference and used generic grid/tag icons. Fixed by aligning those content blocks independently and switching to the closest matching nine-cell grid and tagged-person icons. Post-fix evidence in `qa-compare-instagram-header.png` shows matching header proportions and control placement.
 
-No actionable P0, P1, or P2 differences remain. Minor P3 differences are accepted: the implementation uses real project content and a somewhat stronger next-action hierarchy than the generated dashboard mock, and the supplied raster logo includes its original blue background crop.
+No actionable P0, P1, or P2 findings remain. Accepted P3 differences are limited to minor icon-stroke and browser-rasterization differences from the static source screenshot.
 
-**final result: passed**
+final result: passed
