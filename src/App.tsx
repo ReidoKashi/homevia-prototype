@@ -9,12 +9,14 @@ import { DischargePage } from './features/discharge/DischargePage'
 import { PrintPage } from './features/printing/PrintPage'
 import { GuidePage } from './features/demo/GuidePage'
 import { PlaceholderPage } from './features/demo/PlaceholderPage'
+import { SocialProfilePage } from './features/social/SocialProfilePage'
 
 export default function App() {
   return (
     <>
       <Splash />
       <Routes>
+        <Route path="/social" element={<SocialProfilePage />} />
         <Route element={<AppShell />}>
           <Route index element={<Navigate to="/patients" replace />} />
           <Route path="/patients" element={<DashboardPage />} />
